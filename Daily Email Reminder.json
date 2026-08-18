@@ -1,0 +1,114 @@
+{
+  "name": "Daily Email Reminder",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "e275a360-5d29-4e59-b156-1dd353ea5500",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b8369418-ae50-485d-bf72-fb0c9ee88a0f",
+              "name": "subject",
+              "value": "Daily Reminder",
+              "type": "string"
+            },
+            {
+              "id": "4f0ab849-79e3-4bb1-a133-30cc3d8e1e39",
+              "name": "message",
+              "value": "Good morning! Don't forget to complete your tasks today.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "91ab8c87-8183-49a8-8337-52b721c4dd68",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "thotapallaveshwar@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.message }}",
+        "options": {}
+      },
+      "id": "f7f0310d-30cc-4234-81f7-4457656a6272",
+      "name": "Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        0
+      ],
+      "webhookId": "b16f447a-200c-4fd7-abc2-06d57293a2b3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2Alwlb4ieRBu59Pk",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b1101af1-76fb-4f3b-804b-03b5ad2ab7d6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "542d0bf0ce7af1568ba783cecb2466527e2707b097c10246be03a36c8cda0c77"
+  },
+  "nodeGroups": [],
+  "id": "NVGm0IWvod4RRKXb",
+  "tags": []
+}
